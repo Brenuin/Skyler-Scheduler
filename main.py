@@ -10,7 +10,7 @@ load_dotenv()
 
 app = FastAPI()
 
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = anthropic.AsyncAnthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 SYSTEM_PROMPT = "You are Skyler, a friendly and helpful AI assistant. Keep responses conversational and engaging."
 
@@ -28,7 +28,7 @@ class ChatRequest(BaseModel):
 async def chat(request: ChatRequest):
     messages = [{"role": m.role, "content": m.content} for m in request.messages]
 
-    response = client.messages.create(
+    response = await client.messages.create(
         model="claude-sonnet-4-6",
         max_tokens=1024,
         system=SYSTEM_PROMPT,

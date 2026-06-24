@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .claude/
+key
+key.pub
+*.pem
+*.key
